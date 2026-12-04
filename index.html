@@ -185,8 +185,7 @@
 
     :root { color-scheme: light; --glow: rgba(112,143,119,.16); }
     body { overflow-x:hidden; transition:background .35s ease,color .35s ease; }
-    body::before { content:""; position:fixed; z-index:-1; width:560px; height:560px; border-radius:50%; top:8%; right:-260px; background:radial-gradient(circle,var(--glow),transparent 68%); pointer-events:none; animation:ambient-drift 18s ease-in-out infinite alternate; }
-    @keyframes ambient-drift { from { transform:translate3d(0,-20px,0) scale(.92); } to { transform:translate3d(-90px,75px,0) scale(1.12); } }
+    body::before { content:""; position:fixed; z-index:-1; width:560px; height:560px; border-radius:50%; top:8%; right:-260px; background:radial-gradient(circle,var(--glow),transparent 68%); pointer-events:none;  }
     .theme-toggle { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line); border-radius:30px; padding:9px 13px; background:var(--white); color:var(--ink); font:inherit; font-size:.78rem; cursor:pointer; transition:all .25s ease; white-space:nowrap; }
     .theme-toggle:hover { border-color:var(--green); transform:translateY(-2px); }
     .theme-icon { font-size:1rem; color:var(--green); }
@@ -816,18 +815,6 @@
       try { window.localStorage.setItem('keziah-theme', next); } catch (error) { /* Theme still changes for this visit. */ }
       applyTheme(next);
     });
-    const reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
-    const revealTargets = document.querySelectorAll('main section:not(#work), .hero > div, .hero-card, .profile-card');
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      revealTargets.forEach(el => el.classList.add('reveal'));
-      const observer = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
-      }), { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
-      revealTargets.forEach(el => observer.observe(el));
-      window.setTimeout(() => revealTargets.forEach(el => el.classList.add('is-visible')), 1400);
-    } else revealTargets.forEach(el => el.classList.add('is-visible'));
-
-
     // Accessible portfolio FAQ chat: works locally in the browser, no external AI service required.
     const chatLauncher = document.getElementById('chatLauncher');
     const chatPanel = document.getElementById('portfolioChat');
