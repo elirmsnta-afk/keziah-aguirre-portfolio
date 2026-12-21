@@ -32,6 +32,19 @@ h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.03;letter-spacing:-.06em;margi
 footer{background:var(--ink);color:#aeb1bd;padding:22px 0;font-size:.75rem}.foot{display:flex;justify-content:space-between;gap:20px}
 @media(max-width:760px){.hero-grid,.about{grid-template-columns:1fr}.hero{padding:60px 0}.hero:after{right:-350px}.hero-aside{max-width:520px}.fit{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.section-top{display:block}.section-top p{margin-top:14px}.steps{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:480px){.wrap{width:calc(100% - 30px)}.gallery{grid-template-columns:1fr}.art{aspect-ratio:4/4.5}.foot{flex-direction:column}.principles{grid-template-columns:1fr}}
+
+/* Subtle motion, with reduced-motion accessibility */
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.hero .kicker{animation:riseIn .7s both}.hero h1{animation:riseIn .85s .12s both}.hero .lede{animation:riseIn .85s .24s both}.hero .actions{animation:riseIn .85s .36s both}.hero-aside{animation:riseIn .9s .28s both}.hero:after{animation:softFloat 8s ease-in-out infinite}
+.btn,.item,.fit-card,.step,.art img{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(200,243,106,.18)}
+.item:hover{transform:translateY(-7px);box-shadow:0 18px 38px rgba(23,25,35,.12);border-color:#c8c1f5}.item:hover .art img{transform:scale(1.035)}
+.fit-card:hover{transform:translateY(-5px);border-color:#c8c1f5;box-shadow:0 12px 28px rgba(23,25,35,.07)}.step:hover{transform:translateY(-4px)}
+.js-motion .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js-motion .reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.js-motion .reveal{opacity:1;transform:none}}
+
 </style>
 </head>
 <body>
@@ -55,4 +68,16 @@ footer{background:var(--ink);color:#aeb1bd;padding:22px 0;font-size:.75rem}.foot
 <section><div class="wrap about"><div><div class="eyebrow">About the designer</div><h2>Thoughtful design.<br>Practical execution.</h2></div><div><p>I’m Keziah Aguirre, a freelance graphic designer creating promotional materials for small-business and community settings. My work includes product-focused visuals, social content and communication materials.</p><p>I bring care to visual hierarchy, consistency and the details that help a message land. I’m comfortable taking direction, refining work through feedback and adapting creative for different placements.</p><div class="principles"><div class="principle">Clarity first<span>Make the offer and message easy to understand.</span></div><div class="principle">Audience aware<span>Design for the people the message needs to reach.</span></div><div class="principle">Consistent execution<span>Keep the visual language cohesive across assets.</span></div><div class="principle">Open to iteration<span>Use feedback and results to improve the next version.</span></div></div></div></div></section>
 <section class="contact"><div class="wrap"><div class="eyebrow">Let’s connect</div><h2>Ready to turn a clear brief into considered creative.</h2><p>Thank you for reviewing my work. I’d welcome the opportunity to support Scientific Marketing’s creative projects.</p><p><a href="mailto:keziahag.work@gmail.com">keziahag.work@gmail.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/keziahagwork">LinkedIn ↗</a> &nbsp;·&nbsp; <a href="https://keziah-aguirre-portfolio.vercel.app">Main portfolio ↗</a></p></div></section>
 </main><footer><div class="wrap foot"><span>© 2026 Keziah Aguirre</span><span>Prepared for Scientific Marketing · Contract Designer application</span></div></footer>
+
+<script>
+(function(){
+ document.documentElement.classList.add('js-motion');
+ const targets=document.querySelectorAll('.section-top,.fit-card,.process,.item,.about > div,.contact .wrap');
+ targets.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(i%3)*85+'ms';});
+ if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(el=>observer.observe(el));
+})();
+</script>
+
 </body></html>
