@@ -73,10 +73,53 @@ h2{font:500 clamp(2.1rem,4vw,3.5rem)/1.05 'Playfair Display',serif;letter-spacin
 @media(max-width:760px){.hero-grid{grid-template-columns:1fr}.collage{height:360px;max-width:540px}.hero-stats{margin-top:28px}.navlinks{gap:12px}}
 @media(max-width:560px){.navlinks{display:none}.hero-stats>div{padding:0 12px}.hero-stats strong{font-size:1.5rem}.hero-stats span{font-size:.62rem}.collage{height:290px;gap:6px}}
 
+
+/* Accessible light/dark theme switch */
+.theme-toggle{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid #55504b;border-radius:999px;background:#1b1a18;color:#f5f0e8;font:600 .72rem 'DM Sans',sans-serif;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:#ff7048;color:#ff9879}
+.theme-icon{font-size:1rem;line-height:1}
+html[data-theme="light"] body{background:#f6f3ed;color:#24211e}
+html[data-theme="light"] header{background:#fffaf3;border-color:#e5ddd2}
+html[data-theme="light"] nav .brand{color:#24211e}
+html[data-theme="light"] nav .brand span{color:#77716a}
+html[data-theme="light"] .navlinks a{color:#514b45}
+html[data-theme="light"] .hero{background:#eee8df;color:#24211e}
+html[data-theme="light"] .kicker,html[data-theme="light"] .eyebrow{color:#c94e2e}
+html[data-theme="light"] h1,html[data-theme="light"] h2{color:#24211e}
+html[data-theme="light"] h1 span{color:#c94e2e}
+html[data-theme="light"] .lede{color:#5d5750}
+html[data-theme="light"] .hero-stats{border-color:#d5c9bc}
+html[data-theme="light"] .hero-stats>div{border-color:#d5c9bc}
+html[data-theme="light"] .hero-stats strong{color:#24211e}
+html[data-theme="light"] .hero-stats span{color:#6e675f}
+html[data-theme="light"] section{background:#f6f3ed;border-color:#e1d9cf}
+html[data-theme="light"] .section-top p,html[data-theme="light"] .about p{color:#625b54}
+html[data-theme="light"] .fit-card,html[data-theme="light"] .item{background:#fffaf4;border-color:#e2d9ce;color:#24211e}
+html[data-theme="light"] .fit-card h3,html[data-theme="light"] .meta h3{color:#24211e}
+html[data-theme="light"] .fit-card p,html[data-theme="light"] .meta p{color:#625b54}
+html[data-theme="light"] .fit-card .num,html[data-theme="light"] .meta small{color:#c94e2e}
+html[data-theme="light"] .process{background:#eee5da;border-color:#dfcfc0}
+html[data-theme="light"] .process-head p{color:#62564c}
+html[data-theme="light"] .step{background:#fffaf4;border-left-color:#c94e2e}
+html[data-theme="light"] .step small{color:#756b62}
+html[data-theme="light"] .art{background:#eee8df}
+html[data-theme="light"] .disclosure{background:#fffaf4;border-left-color:#c94e2e;color:#5c554e}
+html[data-theme="light"] .principle{border-top-color:#c94e2e}
+html[data-theme="light"] .principle span{color:#756b62}
+html[data-theme="light"] .contact,html[data-theme="light"] footer{background:#e9e0d5;color:#24211e}
+html[data-theme="light"] .contact p{color:#5d554d}
+html[data-theme="light"] .contact .eyebrow{color:#c94e2e}
+html[data-theme="light"] .contact a{color:#a93e24}
+html[data-theme="light"] footer{border-top:1px solid #d8cbbd}
+html[data-theme="light"] .theme-toggle{background:#fffaf4;color:#302a25;border-color:#d4c8bb}
+html[data-theme="light"] .theme-toggle:hover{border-color:#c94e2e;color:#a93e24}
+@media(max-width:760px){.navlinks{flex-wrap:wrap;justify-content:flex-end}.theme-toggle{padding:7px 9px}}
+@media(max-width:560px){.navlinks{display:flex;gap:8px}.navlinks>a{display:none}.theme-toggle{font-size:.68rem}}
+
 </style>
 </head>
 <body>
-<header><div class="wrap"><nav><div class="brand">KEZIAH AGUIRRE <span> / CREATIVE PORTFOLIO</span></div><div class="navlinks"><a href="#work">Selected work</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav></div></header>
+<header><div class="wrap"><nav><div class="brand">KEZIAH AGUIRRE <span> / CREATIVE PORTFOLIO</span></div><div class="navlinks"><a href="#work">Selected work</a><a href="#about">About</a><a href="#contact">Contact ↗</a><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light mode" aria-pressed="false"><span class="theme-icon">☼</span><span class="theme-label">Light mode</span></button></div></nav></div></header>
 <main>
 <div class="hero"><div class="wrap hero-grid"><div><div class="kicker">Creative application · Contract Designer</div><h1>Make the message<br>clear. Make the<br><span>creative count.</span></h1><p class="lede">Promotional design and visual storytelling shaped around the audience, the offer and the action. A focused selection of my creative work for paid, email and organic creative contexts.</p><div class="actions"><a class="btn" href="#work">View selected work ↓</a><a class="btn alt" href="mailto:keziahag.work@gmail.com">Contact me</a></div></div><aside class="hero-aside" aria-label="Selected creative work collage"><div class="collage"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-01-01.jpg" alt="Selected design sample"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-02-01.jpg" alt="Selected design sample"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-03-01.jpg" alt="Selected design sample"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-04-01.jpg" alt="Selected design sample"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-05-01.jpg" alt="Selected design sample"><img src="https://raw.githubusercontent.com/elirmsnta-afk/keziah-aguirre-portfolio/main/sample-06-01.jpg" alt="Selected design sample"></div></aside></div><div class="hero-stats"><div><strong>10</strong><span>selected design samples</span></div><div><strong>03</strong><span>creative formats</span></div><div><strong>2024–26</strong><span>design practice</span></div></div></div></div>
 
@@ -117,6 +160,33 @@ h2{font:500 clamp(2.1rem,4vw,3.5rem)/1.05 'Playfair Display',serif;letter-spacin
  if(!('IntersectionObserver' in window)){targets.forEach(el=>el.classList.add('is-visible'));return;}
  const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>observer.observe(el));
+})();
+</script>
+
+
+<script>
+(function(){
+ const root=document.documentElement;
+ const toggle=document.getElementById('themeToggle');
+ if(!toggle)return;
+ const label=toggle.querySelector('.theme-label');
+ const icon=toggle.querySelector('.theme-icon');
+ function setTheme(theme){
+  root.setAttribute('data-theme',theme);
+  const light=theme==='light';
+  label.textContent=light?'Dark mode':'Light mode';
+  icon.textContent=light?'☾':'☼';
+  toggle.setAttribute('aria-label',light?'Switch to dark mode':'Switch to light mode');
+  toggle.setAttribute('aria-pressed',String(light));
+ }
+ let saved=null;
+ try{saved=localStorage.getItem('keziah-portfolio-theme')}catch(e){}
+ setTheme(saved==='light'?'light':'dark');
+ toggle.addEventListener('click',function(){
+  const next=root.getAttribute('data-theme')==='light'?'dark':'light';
+  setTheme(next);
+  try{localStorage.setItem('keziah-portfolio-theme',next)}catch(e){}
+ });
 })();
 </script>
 
